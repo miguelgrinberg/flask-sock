@@ -10,7 +10,7 @@
 
 - Option to attach WebSocket route to a blueprint ([commit](https://github.com/miguelgrinberg/flask-sock/commit/3bfacdee99006a6db170d12b2988d41f4376e210))
 - Example multi-file application ([commit](https://github.com/miguelgrinberg/flask-sock/commit/10e0b3bb05580b63433106ef1b5ab42a735846d6))
-- Add Pyton 3.11 to build ([commit](https://github.com/miguelgrinberg/flask-sock/commit/245abe67838c6dd4feeaed35450dd32b8e39dec3))
+- Add Python 3.11 to build ([commit](https://github.com/miguelgrinberg/flask-sock/commit/245abe67838c6dd4feeaed35450dd32b8e39dec3))
 
 **Release 0.5.2** - 2022-03-17
 
