@@ -23,8 +23,12 @@ file = "README.md"
 content-type = "text/markdown"
 
 [project.urls]
-Homepage = "https://github.com/miguelgrinberg/flask-sock"
-"Bug Tracker" = "https://github.com/miguelgrinberg/flask-sock/issues"
+Homepage = "https://code.miguelgrinberg.com/miguelgrinberg/flask-sock"
+Documentation = "https://flask-sock-py.readthedocs.io/"
+"Source Code" = "https://code.miguelgrinberg.com/miguelgrinberg/flask-sock"
+"Issue Tracker" = "https://code.miguelgrinberg.com/miguelgrinberg/flask-sock/issues"
+Changelog = "https://code.miguelgrinberg.com/miguelgrinberg/flask-sock/src/branch/main/CHANGES.md"
+Funding = "https://code.miguelgrinberg.com/miguelgrinberg/flask-sock#sponsor-this-project"
 
 [project.optional-dependencies]
 docs = [
