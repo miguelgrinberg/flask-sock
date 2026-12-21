@@ -1,6 +1,6 @@
 from functools import wraps
-from flask import Blueprint, request, Response, current_app
-from simple_websocket import Server, ConnectionClosed
+from flask import Blueprint, request, Response, current_app, abort
+from simple_websocket import Server, ConnectionClosed, OriginNotAllowed
 
 
 class Sock:
@@ -56,8 +56,14 @@ class Sock:
         def decorator(f):
             @wraps(f)
             def websocket_route(*args, **kwargs):  # pragma: no cover
-                ws = Server(request.environ, **current_app.config.get(
-                    'SOCK_SERVER_OPTIONS', {}))
+                try:
+                    ws = Server.accept(
+                        request.environ, **current_app.config.get(
+                            'SOCK_SERVER_OPTIONS', {}
+                        )
+                    )
+                except OriginNotAllowed:
+                    abort(401)
                 try:
                     f(ws, *args, **kwargs)
                 except ConnectionClosed:

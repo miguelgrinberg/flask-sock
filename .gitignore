@@ -109,6 +109,9 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.direnv
+.envrc
+requirements*.txt
 
 # Spyder project settings
 .spyderproject

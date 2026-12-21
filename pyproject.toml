@@ -15,7 +15,7 @@ license = "MIT"
 requires-python = ">=3.6"
 dependencies = [
     "flask >= 2",
-    "simple-websocket >= 0.5.1",
+    "simple-websocket >= 1.2.1",
 ]
 
 [project.readme]
@@ -29,6 +29,9 @@ Homepage = "https://github.com/miguelgrinberg/flask-sock"
 [project.optional-dependencies]
 docs = [
     "sphinx",
+]
+dev = [
+    "tox",
 ]
 
 [tool.setuptools]

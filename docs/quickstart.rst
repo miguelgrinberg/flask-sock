@@ -20,10 +20,22 @@ options include:
   25 seconds.
 - ``max_message_size``: The maximum size allowed for a message, in bytes, or
   ``None`` for no limit. The default is ``None``.
+- ``cors_allowed_origins``: The list of origins that are allowed to connect to
+  this server. The default is to only allow connections from the same origin.
+  To allow connections from all origins, set to `'*'`. To allow connections
+  from one or more specific origins, set to a list of them.
+- ``cors_trust_forwarded_headers``: If ``cors_allowed_origins`` is not set,
+  a value of ``True`` indicates that the ``X-Forwarded-Host`` and
+  ``X-Forwarded-Proto`` headers are set by a trusted reverse proxy and can be
+  used in the check for same origin. A value of ``False`` (the default)
+  prevents the use of these headers.
 
 Example::
 
-    app.config['SOCK_SERVER_OPTIONS'] = {'ping_interval': 25}
+    app.config['SOCK_SERVER_OPTIONS'] = {
+        'ping_interval': 25,
+        'cors_allowed_origins': ['https://example.com', 'https://other.com'],
+    }
 
 The complete list of available options is documented in the constructor of the
 `simple_websocket.Server <https://simple-websocket.readthedocs.io/en/latest/api.html#the-server-class>`_
