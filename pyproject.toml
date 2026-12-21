@@ -1,6 +1,6 @@
 [project]
 name = "flask-sock"
-version = "0.7.1.dev0"
+version = "1.0.0"
 authors = [
     { name = "Miguel Grinberg", email = "miguel.grinberg@gmail.com" },
 ]

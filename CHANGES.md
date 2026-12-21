@@ -1,5 +1,10 @@
 # Flask-Sock change log
 
+**Release 1.0.0** - 2026-12-21
+
+- CORS support ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/commit/dc740fc5772132c2ab69b9577e053dc98ca698de))
+- Add Python 3.15 and PyPy 3.12 to CI ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/commit/3538171bc66eaaeeaaf8cdb4b8e8eb5beaed28ea))
+
 **Release 0.7.0** - 2023-10-02
 
 - Avoid crashes on WebSocket exit in debug mode [#70](https://github.com/miguelgrinberg/flask-sock/issues/70) ([commit](https://github.com/miguelgrinberg/flask-sock/commit/78cf5d19e8ceccc366b029755341e822e578d003))
