@@ -23,12 +23,14 @@ options include:
 - ``cors_allowed_origins``: The list of origins that are allowed to connect to
   this server. The default is to only allow connections from the same origin.
   To allow connections from all origins, set to `'*'`. To allow connections
-  from one or more specific origins, set to a list of them.
+  from one or more specific origins, set to a list of the allowed origins.
 - ``cors_trust_forwarded_headers``: If ``cors_allowed_origins`` is not set,
   a value of ``True`` indicates that the ``X-Forwarded-Host`` and
   ``X-Forwarded-Proto`` headers are set by a trusted reverse proxy and can be
   used in the check for same origin. A value of ``False`` (the default)
-  prevents the use of these headers.
+  prevents the use of these headers. This option is not used when
+  ``cors_allowed_origin`` is set to any value other than the default of
+  ``None``.
 
 Example::
 
