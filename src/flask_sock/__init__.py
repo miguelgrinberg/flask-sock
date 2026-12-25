@@ -9,6 +9,7 @@ class Sock:
     :param app: The Flask application instance. If not provided, it must be
                 initialized later by calling the :func:`Sock.init_app` method.
     """
+
     def __init__(self, app=None):
         self.app = None
         self.bp = None
@@ -53,14 +54,14 @@ class Sock:
         :param kwargs: additional route options. See the Flask documentation
                        for the ``app.route`` decorator for details.
         """
+
         def decorator(f):
             @wraps(f)
             def websocket_route(*args, **kwargs):  # pragma: no cover
                 try:
                     ws = Server.accept(
-                        request.environ, **current_app.config.get(
-                            'SOCK_SERVER_OPTIONS', {}
-                        )
+                        request.environ,
+                        **current_app.config.get("SOCK_SERVER_OPTIONS", {}),
                     )
                 except OriginNotAllowed:
                     abort(401)
@@ -75,34 +76,36 @@ class Sock:
 
                 class WebSocketResponse(Response):
                     def __call__(self, *args, **kwargs):
-                        if ws.mode == 'eventlet':
+                        if ws.mode == "eventlet":
                             try:
                                 from eventlet.wsgi import WSGI_LOCAL
+
                                 ALREADY_HANDLED = []
                             except ImportError:
                                 from eventlet.wsgi import ALREADY_HANDLED
+
                                 WSGI_LOCAL = None
 
-                            if hasattr(WSGI_LOCAL, 'already_handled'):
+                            if hasattr(WSGI_LOCAL, "already_handled"):
                                 WSGI_LOCAL.already_handled = True
                             return ALREADY_HANDLED
-                        elif ws.mode == 'gunicorn':
+                        elif ws.mode == "gunicorn":
                             raise StopIteration()
-                        elif ws.mode == 'werkzeug':
+                        elif ws.mode == "werkzeug":
                             return super().__call__(*args, **kwargs)
                         else:
                             return []
 
                 return WebSocketResponse()
 
-            kwargs['websocket'] = True
+            kwargs["websocket"] = True
             if bp:
                 bp.route(path, **kwargs)(websocket_route)
             elif self.app:
                 self.app.route(path, **kwargs)(websocket_route)
             else:
                 if self.bp is None:  # pragma: no branch
-                    self.bp = Blueprint('__flask_sock', __name__)
+                    self.bp = Blueprint("__flask_sock", __name__)
                 self.bp.route(path, **kwargs)(websocket_route)
 
         return decorator
