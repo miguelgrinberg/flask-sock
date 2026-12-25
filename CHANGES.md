@@ -1,5 +1,11 @@
 # Flask-Sock change log
 
+**Release 1.0.1** - 2026-12-25
+
+- Add type hints to code and examples [#10002](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/issues/10002) ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/commit/fc6a091237128e9b8664ef19849fb2c465290e02))
+- Reformat code with Black ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/commit/41ae5d1ce2d32b4a617154bcee22abe601db0e72))
+- Improve documentation for CORS options ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/commit/c780871f353540605b329e58a6ee13c170f95e7a))
+
 **Release 1.0.0** - 2026-12-21
 
 - CORS support ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/commit/dc740fc5772132c2ab69b9577e053dc98ca698de))
