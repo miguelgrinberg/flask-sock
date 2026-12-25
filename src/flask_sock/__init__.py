@@ -1,5 +1,7 @@
+from collections.abc import Callable
 from functools import wraps
-from flask import Blueprint, request, Response, current_app, abort
+from typing import Any
+from flask import Flask, Blueprint, request, Response, current_app, abort
 from simple_websocket import Server, ConnectionClosed, OriginNotAllowed
 
 
@@ -10,14 +12,14 @@ class Sock:
                 initialized later by calling the :func:`Sock.init_app` method.
     """
 
-    def __init__(self, app=None):
+    def __init__(self, app: Flask | None = None):
         self.app = None
-        self.bp = None
+        self.bp: Blueprint | None = None
         if app is not None:
             self.app = app
             self.init_app(app)
 
-    def init_app(self, app):
+    def init_app(self, app: Flask) -> None:
         """Initialize the Flask-Socket extension.
 
 
@@ -29,7 +31,9 @@ class Sock:
             app.register_blueprint(self.bp)
         self.app = app
 
-    def route(self, path, bp=None, **kwargs):
+    def route(
+        self, path: str, bp: Blueprint | None = None, **kwargs: Any
+    ) -> Callable[[Callable[..., None]], None]:
         """Decorator to create a WebSocket route.
 
         The decorated function will be invoked when a WebSocket client
@@ -55,9 +59,11 @@ class Sock:
                        for the ``app.route`` decorator for details.
         """
 
-        def decorator(f):
+        def decorator(f: Callable[..., None]) -> None:
             @wraps(f)
-            def websocket_route(*args, **kwargs):  # pragma: no cover
+            def websocket_route(
+                *args: Any, **kwargs: Any
+            ) -> Response:  # pragma: no cover
                 try:
                     ws = Server.accept(
                         request.environ,
@@ -75,14 +81,14 @@ class Sock:
                     pass
 
                 class WebSocketResponse(Response):
-                    def __call__(self, *args, **kwargs):
+                    def __call__(self, *args: Any, **kwargs: Any) -> Any:
                         if ws.mode == "eventlet":
                             try:
-                                from eventlet.wsgi import WSGI_LOCAL
+                                from eventlet.wsgi import WSGI_LOCAL  # type: ignore
 
-                                ALREADY_HANDLED = []
+                                ALREADY_HANDLED = []  # type: ignore[var-annotated]
                             except ImportError:
-                                from eventlet.wsgi import ALREADY_HANDLED
+                                from eventlet.wsgi import ALREADY_HANDLED  # type: ignore
 
                                 WSGI_LOCAL = None
 

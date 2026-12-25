@@ -1,23 +1,28 @@
+import datetime
+import json
+import threading
+import time
+from typing import TYPE_CHECKING
 from flask import Flask, render_template
 from flask_sock import Sock
-import json
-import time, datetime
-import threading
+
+if TYPE_CHECKING:
+    from simple_websocket import Server
 
 app = Flask(__name__)
 app.config["SOCK_SERVER_OPTIONS"] = {"ping_interval": 25}
 
 sock = Sock(app)
 
-client_list = []
+client_list: list["Server"] = []
 
 
 @app.route("/")
-def index():
+def index() -> str:
     return render_template("clock.html")
 
 
-def send_time():
+def send_time() -> None:
     while True:
         time.sleep(1)
         clients = client_list.copy()
@@ -33,7 +38,7 @@ def send_time():
 
 
 @sock.route("/clock")
-def clock(ws):
+def clock(ws: "Server") -> None:
     client_list.append(ws)
     while True:
         data = ws.receive()
