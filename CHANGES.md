@@ -1,5 +1,9 @@
 # Flask-Sock change log
 
+**Release 1.0.2** - 2026-12-29
+
+- Update oldest supported Python version to 3.10 ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/commit/a051fe8af62ff1dca4246d5dd8922d17953c18e9))
+
 **Release 1.0.1** - 2026-12-25
 
 - Add type hints to code and examples [#10002](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/issues/10002) ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-sock.git/commit/fc6a091237128e9b8664ef19849fb2c465290e02))
